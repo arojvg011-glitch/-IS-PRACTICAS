@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, 
+initial-scale=1.0">
+    <title>Ejemplo de "this" en JavaScript</title>
+</head>
+
+<body>
+    <h1>Práctica de "this" en JavaScript</h1>
+    <button onclick="mostrarThis()">Ejecutar Función Normal</button>
+    <button onclick="objeto.mostrarNombre()">Ejecutar Método de
+        Objeto</button>
+    <button onclick="objetoFlecha.mostrarNombre()">Ejecutar ArrowFunction</button>
+
+    <script>
+        // 1 ⃣ ÁMBITO GLOBAL 
+        console.log("Ámbito global:", this); // En un navegador, `this` 
+        es`window`
+
+        // 2 ⃣ FUNCIÓN NORMAL 
+        function mostrarThis() {
+            "use strict"; // Activa modo estricto 
+            console.log("Función normal:", this); // En modo estricto, `this` es`undefined`, en no estricto es`window`
+        }
+
+        // 3 ⃣ MÉTODO EN UN OBJETO 
+        const objeto = {
+            nombre: "JavaScript",
+            mostrarNombre: function () {
+                console.log("Método de objeto:", this.nombre); // Apunta al objeto
+            }
+        };
+
+        // 4 ⃣ FUNCIÓN FLECHA 
+        const objetoFlecha = {
+            nombre: "JavaScript",
+            mostrarNombre: () => {
+                console.log("Arrow function:", this.nombre); // Hereda `this` del contexto global
+            }
+        }; 
+    </script>
+</body>
+
+</html>
